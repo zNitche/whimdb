@@ -1,6 +1,6 @@
 .idea
 __pycache__/
-whimdb.egg-info/
+*.egg-info/
 dist/
 .pytest_cache/
 *.pem

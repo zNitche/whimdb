@@ -65,7 +65,7 @@ project's test suit can be run via
 
 ##### Install tests dependencies
 ```
-pip3 install -r requirements/tests.txt
+pip3 install -r requirements.dev.txt
 ```
 
 ##### Run tests
