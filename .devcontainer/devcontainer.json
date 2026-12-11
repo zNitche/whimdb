@@ -1,0 +1,18 @@
+{
+    "name": "whimdb_worker_devcontainer",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "whimdb_worker",
+    "overrideCommand": true,
+    "containerUser": "wh_worker",
+    "workspaceFolder": "/home/wh_worker/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.vscode-pylance",
+                "ms-python.python",
+                "ms-python.autopep8",
+                "ms-python.debugpy"
+            ]
+        }
+    }
+}

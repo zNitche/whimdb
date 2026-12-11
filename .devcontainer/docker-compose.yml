@@ -1,0 +1,9 @@
+services:
+  whimdb_worker:
+    container_name: whimdb_devcontainer
+    build: .
+    restart: "no"
+    user: "wh_worker"
+    volumes:
+      - ..:/home/wh_worker/workspace
+      - /etc/localtime:/etc/localtime:ro
