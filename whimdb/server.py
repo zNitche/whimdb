@@ -14,7 +14,7 @@ class Server:
         self.__port = port
 
         self.__events_loop = self.__get_event_loop()
-        self.__server_mainloop = self.__get_server_mainloop()
+        self.__server_coroutine = self.__get_server_mainloop()
 
         self.__logger = Logger(logger_name="whimdb-server")
         self.__logger.init(debug=self.__debug)
@@ -24,10 +24,12 @@ class Server:
     def __get_event_loop(self):
         try:
             return asyncio.get_event_loop()
-        except RuntimeError:
-            asyncio.set_event_loop(asyncio.new_event_loop())
 
-            return asyncio.get_event_loop()
+        except:
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+
+            return loop
 
     def __get_server_mainloop(self):
         limit_in_bytes = 5242880  # 5MB
@@ -209,7 +211,7 @@ class Server:
         self.__logger.debug("debug mode enabled")
 
         self.__register_tasks()
-        self.__events_loop.create_task(self.__server_mainloop)
+        self.__events_loop.create_task(self.__server_coroutine)
 
         self.__logger.info(f"running at port {self.__port}")
 
