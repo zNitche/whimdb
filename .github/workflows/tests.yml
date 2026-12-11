@@ -8,9 +8,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  run_tests:
-    runs-on: ubuntu-latest
+  run-tests:
+    name: Tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
 
     steps:
     - uses: actions/checkout@v7
