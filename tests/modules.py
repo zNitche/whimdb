@@ -1,19 +1,23 @@
-import threading
+import multiprocessing
 from whimdb import Server, Client
 
 
-def get_server(port=8080):
+def server_worker(port):
     server = Server(port=port)
-
-    thread = threading.Thread(target=server.start)
-    thread.start()
-
-    return server, thread
+    server.start()
 
 
-def stop_server(server: Server, thread: threading.Thread):
-    server.stop()
-    thread.join()
+def get_server(port=8080):
+    ctx = multiprocessing.get_context("spawn")
+
+    process = ctx.Process(
+        target=server_worker,
+        args=(port,)
+    )
+
+    process.start()
+
+    return process
 
 
 def get_client(port=8080):
