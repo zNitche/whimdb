@@ -14,7 +14,6 @@ class Server:
         self.__port = port
 
         self.__events_loop = self.__get_event_loop()
-        self.__server_coroutine = self.__get_server_mainloop()
 
         self.__logger = Logger(logger_name="whimdb-server")
         self.__logger.init(debug=self.__debug)
@@ -31,13 +30,15 @@ class Server:
 
             return loop
 
-    def __get_server_mainloop(self):
+    async def __create_server_task(self):
         limit_in_bytes = 5242880  # 5MB
 
-        return asyncio.start_server(client_connected_cb=self.__client_handler,
-                                    host=self.__addr, port=self.__port,
-                                    reuse_port=True, reuse_address=True,
-                                    limit=limit_in_bytes)
+        server = await asyncio.start_server(client_connected_cb=self.__client_handler,
+                                            host=self.__addr, port=self.__port,
+                                            reuse_port=True, reuse_address=True,
+                                            limit=limit_in_bytes)
+
+        await server.serve_forever()
 
     def __register_tasks(self):
         tasks = [ExpiredItemsCleanupTask(
@@ -211,7 +212,7 @@ class Server:
         self.__logger.debug("debug mode enabled")
 
         self.__register_tasks()
-        self.__events_loop.create_task(self.__server_coroutine)
+        self.__events_loop.create_task(self.__create_server_task())
 
         self.__logger.info(f"running at port {self.__port}")
 
